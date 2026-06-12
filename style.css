@@ -1,0 +1,618 @@
+/* ==========================================
+   1. CONFIGURAÇÕES GERAIS E VARIÁVEIS
+   ========================================== */
+:root {
+    --bg-color: #0f172a;
+    --bg-card: #1e293b;
+    --primary-color: #38bdf8;
+    --secondary-color: #818cf8;
+    --text-color: #f1f5f9;
+    --text-muted: #94a3b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+/*https://wallpapers.com/images/featured/fundo-de-gradiente-azul-07xqmk2r9n9vmxli.jpg*/
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-image: url("img/desktop.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/*linha*/
+hr {
+    border: none;
+    height: 10px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--primary-color),
+        transparent
+    );
+    margin: 4px 0;
+}
+
+/*-*/
+
+.logo_animate-pulse {
+    display: flex;         /* Transforma a div em flexbox */
+    align-items: center;   /* Alinha a imagem e o texto perfeitamente no meio */
+    gap: 1rem;             /* Cria o vão/espaço exato entre a imagem e o texto */
+    font-size: 1.5rem;
+    font-weight: bold;
+    font-style: italic;
+}
+
+.logo_animate-pulse img { 
+    height: 100px;          /* Tamanho ideal para não estourar a altura do seu header */
+    width: 500px;           /* Mantém a proporção da imagem sem amassar */
+    border-radius: 6px;    /* Um detalhe arredondado para combinar com o resto do design */
+}
+
+/* ==========================================
+   2. ANIMAÇÕES
+   ========================================== */
+
+/* Animação 1: Fade In (Surgimento Suave) */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animação 2: Slide In (Entrada Lateral) */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Animação 3: Pulse (Efeito Pulsante na Logo) */
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+        text-shadow: 0 0 10px var(--primary-color);
+    }
+}
+
+/* Classes de Gatilho das Animações */
+.animate-fade-in {
+    animation: fadeIn 1.2s ease-out forwards;
+}
+
+.animate-slide-in {
+    animation: slideIn 1s ease-out forwards;
+}
+
+.animate-pulse {
+    animation: pulse 3s infinite ease-in-out;
+}
+
+/* ==========================================
+   3. HEADER E NAVEGAÇÃO
+   ========================================== */
+/* HEADER */
+.main-header {
+    background: rgba(15, 23, 42, 0.95);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0.8rem 5%;
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+/* IMAGEM */
+.logo-container {
+    flex: 1;
+}
+
+.logo-container img {
+    width: 500px;
+    height: 130px; /* aumenta a altura */
+    object-fit: cover; /* corta sem deformar */
+    object-position: center;
+    border-radius: 12px;
+
+    box-shadow: 0 8px 20px rgba(0,0,0,.35);
+}
+
+/* devjourney CENTRAL */
+.brand {
+    flex: 1;
+    text-align: center;
+
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    color: white;
+    text-transform: uppercase;
+
+    text-shadow: 0 0 15px rgba(56,189,248,.4);
+}
+
+.brand span {
+    color: var(--primary-color);
+}
+
+/* MENU */
+.nav-menu {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.nav-menu ul {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    transition: .3s;
+}
+
+.nav-menu a:hover {
+    color: var(--primary-color);
+}
+
+/* Espaço para compensar o header fixo */
+main {
+    padding-top: 170px;
+}
+
+
+.logo span {
+    color: var(--primary-color);
+}
+
+.hero-section {
+    text-align: center;
+    padding: 4rem 2rem;
+}
+
+.botao-card {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 0.75rem 1.5rem;
+    background-color: var(--primary-color);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+.botao-card a {
+    color: #fff;
+    text-decoration: none;
+    text-transform: uppercase;
+    
+}
+
+.botao-card:hover {
+    scale: 1.05;
+    background-color: var(--secondary-color);
+}
+
+
+/* ==========================================
+   TIMELINE
+   ========================================== */
+
+.timeline-pc {
+    max-width: 1200px;
+    margin: 5rem auto;
+    padding: 2rem;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 5rem;
+}
+
+.timeline-container {
+    position: relative;
+}
+
+/* Linha central */
+
+.timeline-container::before {
+    content: "";
+    position: absolute;
+    width: 4px;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        var(--primary-color),
+        var(--primary-color),
+        var(--primary-color),
+        transparent
+    );
+
+    top: -6%;
+    bottom: -6%;
+    left: 50%;
+
+    transform: translateX(-50%);
+}
+
+/* Card */
+
+.timeline-item {
+    position: relative;
+    width: 50%;
+    margin-bottom: 3rem;
+
+    animation: fadeIn 1s ease;
+}
+
+/* Esquerda */
+
+.timeline-item:nth-child(odd) {
+    left: 0;
+    padding-right: 50px;
+}
+
+/* Direita */
+
+.timeline-item:nth-child(even) {
+    left: 50%;
+    padding-left: 50px;
+}
+
+.timeline-content {
+    background: var(--bg-card);
+
+    padding: 1.5rem;
+
+    border-radius: 15px;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,.3);
+
+    transition: .3s;
+}
+
+.timeline-content:hover {
+    transform: translateY(-8px);
+
+    box-shadow:
+        0 0 10px rgba(56,189,248,.3),
+        0 0 20px rgba(56,189,248,.2),
+        0 12px 35px rgba(56,189,248,.15);
+}
+
+.timeline-content span {
+    color: var(--secondary-color);
+    font-weight: bold;
+}
+
+.timeline-content h3 {
+    margin: .5rem 0;
+    color: var(--primary-color);
+}
+
+.timeline-content {
+    position: relative;
+}
+
+/* setas */
+
+.timeline-content::after {
+    content: "";
+
+    position: absolute;
+
+    height: 3px;
+    width: 80%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--primary-color),
+        transparent
+    );
+
+    bottom: -15px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    border-radius: 999px;
+}
+
+/* TABLET */
+@media (max-width: 1023px) {
+
+    .logo-container img {
+        width: 300px;
+        height: 100px;
+    }
+
+    .brand {
+        font-size: 1.5rem;
+    }
+
+    .nav-menu ul {
+        gap: 1rem;
+    }
+}
+
+
+/* RESPONSIVO - celular */
+
+@media (max-width: 767px) {
+
+    .main-header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .logo-container img {
+        width: 100%;
+        max-width: 350px;
+        height: 50px;
+    }
+
+    .brand {
+        font-size: 1.5rem;
+        order: -1;
+    }
+
+    .nav-menu ul {
+        flex-direction: column;
+        gap: 0px;
+        text-align: center;
+    }
+
+    main {
+        padding-top: 260px;
+    }
+
+    /* Remove a linha central */
+    .timeline-container::before {
+        display: none;
+    }
+
+    .timeline-item {
+        width: 100%;
+        left: 0 !important;
+        padding: 0;
+        margin-bottom: 4rem;
+    }
+
+    
+
+    .timeline-content {
+        width: 90%;
+        margin: auto;
+        text-align: center;
+    }
+
+    /* Seta para baixo entre os cards */
+    .timeline-item:not(:last-child)::before {
+        content: "↓";
+
+        position: absolute;
+
+        bottom: -55px;
+        left: 50%;
+
+        transform: translateX(-50%);
+
+        font-size: 2rem;
+        font-weight: bold;
+
+        color: var(--primary-color);
+
+        animation: pulse 2s infinite;
+    }
+}
+
+/* RESPONSIVO - tablet */
+@media (min-width: 768px) and (max-width: 1023px) {
+
+    body {
+        background-image: url("img/tablet.avif");
+    }
+
+    .main-header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .logo-container img {
+        width: 50vw;
+        max-width: 250px;
+        height: auto;
+    }
+
+    .brand {
+        font-size: 1.5rem;
+        order: -1;
+    }
+
+    .nav-menu ul {
+        flex-direction: column;
+        gap: 0px;
+        text-align: center;
+    }
+
+    main {
+        padding-top: 400px;
+    }
+
+    .section-title {
+        width: 100%;
+        margin: 0;
+        text-align: center;
+        white-space: normal;
+    }
+
+    .evolucao-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+    }
+
+    .evolucao {
+        width: 100%;
+        padding: 2rem 1rem;
+    }
+
+    .cards {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        width: 100%;
+        align-items: center;
+    }
+
+    .card {
+        width: 90%;
+    }
+}
+
+
+
+/*footer*/
+footer {
+    text-align: center;
+    padding: 2rem;
+    background: rgba(15, 23, 42, 0.95);
+    color: var(--text-muted);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    margin-top: 5rem;
+}
+
+
+
+
+/* ==========================================
+   fundo animado
+   ========================================== */
+
+
+   .code-bg {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: -10;
+  pointer-events: none;
+}
+
+/* base */
+.code-line,
+.code-lineb,
+.code-line2,
+.code-line2b,
+.code-line3,
+.code-line3b {
+  position: absolute;
+
+  white-space: nowrap;
+  font-family: monospace;
+
+  color: rgba(79, 195, 247, 0.14);
+
+  text-shadow:
+    0 0 3px rgba(79, 195, 247, 0.35),
+    0 0 10px rgba(79, 195, 247, 0.25);
+
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* tamanhos */
+.code-line   { font-size: 18px; }
+.code-lineb  { font-size: 16px; }
+.code-line2  { font-size: 12px; }
+.code-line2b { font-size: 12px; }
+.code-line3  { font-size: 10px; }
+.code-line3b { font-size: 10px; }
+
+/* animações */
+.code-line,
+.code-line2,
+.code-line3 {
+  animation: moveCode linear infinite;
+}
+
+.code-lineb,
+.code-line2b,
+.code-line3b {
+  animation: moveCode2 linear infinite;
+}
+
+/* posições FIXAS (sem nth-child = sem bug) */
+
+.l1 { top: 5%;  animation-duration: 24s; }
+.l2 { top: 12%; animation-duration: 28s; }
+.l3 { top: 20%; animation-duration: 22s; }
+.l4 { top: 28%; animation-duration: 26s; }
+.l5 { top: 36%; animation-duration: 30s; }
+.l6 { top: 44%; animation-duration: 34s; }
+.l7 { top: 52%; animation-duration: 28s; }
+.l8 { top: 60%; animation-duration: 36s; }
+.l9 { top: 68%; animation-duration: 32s; }
+.l10 { top: 76%; animation-duration: 38s; }
+.l11 { top: 84%; animation-duration: 40s; }
+.l12 { top: 92%; animation-duration: 42s; }
+
+/* movimento → */
+@keyframes moveCode {
+  0% { transform: translateX(-120%); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateX(360%); opacity: 0; }
+}
+
+/* movimento ← */
+@keyframes moveCode2 {
+  0% { transform: translateX(440%); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateX(-100%); opacity: 0; }
+}
